@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Babyyy 💙</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #87CEFA, #bde0fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* Container */
+.container {
+    text-align: center;
+}
+
+/* Click Text */
+.open-text {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #023e8a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.open-text:hover {
+    color: #0077b6;
+    transform: scale(1.05);
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin: auto;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Flap */
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #90e0ef;
+    transition: transform 0.6s;
+    transform-origin: top;
+    z-index: 3;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    width: 280px;
+    height: 160px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+    font-size: 12px;
+    overflow-y: auto;
+    text-align: left;
+    line-height: 1.5;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+    z-index: 1;
+}
+
+/* Open animation */
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open .letter {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="open-text" onclick="openEnvelope()">💌 Click here to open 💌</div>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+Hello Babyyy 👋🏻<br><br>
+Good morning, Babyyy! 💙<br><br>
+Happy Valentine's Day, Babyyy! Thank you for loving me and supporting me always. Sorry if I don't have time sometimes because I'm always working and tired huhuhu.<br><br>
+But always remember that I'm always here for you no matter what happens. I love you My Princess, My Babyyy, My Wife, My Puhon 😚<br><br>
+Ingat ikaw babyyy, and take care. I love you so much Babyyy 😚😚😚
+        </div>
+    </div>
+</div>
+
+<!-- Music will load ONLY when opened -->
+<div id="music"></div>
+
+<script>
+let opened = false;
+
+function openEnvelope() {
+    const envelope = document.getElementById("envelope");
+
+    if (!opened) {
+        envelope.classList.add("open");
+
+        // Add YouTube music only after click
+        document.getElementById("music").innerHTML = `
+        <iframe width="0" height="0"
+        src="https://www.youtube.com/embed/CeA92xqw-QI?autoplay=1&loop=1&playlist=CeA92xqw-QI"
+        frameborder="0"
+        allow="autoplay">
+        </iframe>`;
+
+        opened = true;
+    }
+}
+</script>
+
+</body>
+</html>
